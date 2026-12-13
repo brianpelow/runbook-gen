@@ -1,6 +1,6 @@
 """Tests for RunbookConfig."""
 
-from runbookgen.core.config import RunbookConfig, INDUSTRY_CONTEXT, RUNBOOK_SECTIONS
+from runbookgen.core.config import INDUSTRY_CONTEXT, RUNBOOK_SECTIONS, RunbookConfig
 
 
 def test_config_defaults() -> None:

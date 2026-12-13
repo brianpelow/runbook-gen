@@ -48,7 +48,7 @@ def extract_from_directory(path: Path, max_files: int = 20) -> ServiceContext:
             source_files.append(rel)
             content_parts.append(f"# File: {rel}\n{text[:2000]}")
 
-            comments = re.findall(r'#\s*(?:TODO|FIXME|NOTE|ALERT|ONCALL|RUNBOOK):.*', text)
+            comments = re.findall(r"#\s*(?:TODO|FIXME|NOTE|ALERT|ONCALL|RUNBOOK):.*", text)
             code_comments.extend(comments)
         except Exception:
             pass

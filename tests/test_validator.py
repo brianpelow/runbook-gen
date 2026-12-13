@@ -2,8 +2,8 @@
 
 import tempfile
 from pathlib import Path
-from runbookgen.core.validator import validate_runbook
 
+from runbookgen.core.validator import validate_runbook
 
 GOOD_RUNBOOK = """# Payments Service Runbook
 

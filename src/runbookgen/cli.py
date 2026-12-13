@@ -6,8 +6,8 @@ import typer
 from rich.console import Console
 
 from runbookgen import __version__
-from runbookgen.commands.generate import generate_app
 from runbookgen.commands.export import export_app
+from runbookgen.commands.generate import generate_app
 from runbookgen.commands.validate import validate_app
 
 app = typer.Typer(

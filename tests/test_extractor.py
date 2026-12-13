@@ -2,11 +2,12 @@
 
 import tempfile
 from pathlib import Path
+
 from runbookgen.core.extractor import (
-    extract_from_directory,
-    extract_from_alerts,
-    extract_from_incident,
     ServiceContext,
+    extract_from_alerts,
+    extract_from_directory,
+    extract_from_incident,
 )
 
 

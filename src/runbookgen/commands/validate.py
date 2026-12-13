@@ -18,7 +18,9 @@ console = Console()
 def validate(
     ctx: typer.Context,
     path: Path = typer.Argument(..., help="Runbook file to validate"),
-    industry: str = typer.Option("fintech", "--industry", "-i", help="Industry standard to validate against"),
+    industry: str = typer.Option(
+        "fintech", "--industry", "-i", help="Industry standard to validate against"
+    ),
 ) -> None:
     """Validate a runbook against regulated-industry compliance standards."""
     if ctx.invoked_subcommand is not None:
@@ -41,4 +43,7 @@ def validate(
     console.print(table)
     score = int((passed / len(results)) * 100)
     color = "green" if score >= 80 else "yellow" if score >= 60 else "red"
-    console.print(f"\n[bold]Score: [{color}]{score}%[/{color}][/bold] ({passed}/{len(results)} checks passed)\n")
+    console.print(
+        f"\n[bold]Score: [{color}]{score}%[/{color}][/bold] ({passed}/{len(results)} checks "
+        "passed)\n"
+    )

@@ -16,6 +16,7 @@ def update_section_stats() -> None:
     """Write a summary of required runbook sections to docs."""
     from runbookgen.core.config import RUNBOOK_SECTIONS
     from runbookgen.core.validator import REQUIRED_SECTIONS
+
     stats = {
         "generated_at": datetime.utcnow().isoformat(),
         "date": date.today().isoformat(),
@@ -36,7 +37,9 @@ def refresh_changelog() -> None:
     today = date.today().isoformat()
     content = changelog.read_text()
     if today not in content:
-        content = content.replace("## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1)
+        content = content.replace(
+            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
+        )
         changelog.write_text(content)
     print("[agent] Refreshed CHANGELOG timestamp")
 
@@ -44,6 +47,7 @@ def refresh_changelog() -> None:
 def validate_example_runbook() -> None:
     """Run validation against the example runbook and save report."""
     from runbookgen.core.validator import validate_runbook
+
     example = REPO_ROOT / "docs" / "examples" / "payments-runbook.md"
     if not example.exists():
         print("[agent] No example runbook found, skipping validation")

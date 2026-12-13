@@ -23,6 +23,7 @@ def export_to_confluence(content: str, title: str, space_key: str = "ENG") -> bo
 
     try:
         import httpx
+
         headers = {
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
@@ -53,6 +54,7 @@ def _markdown_to_confluence(markdown: str) -> str:
     """Basic markdown to Confluence storage format conversion."""
     content = markdown
     import re
+
     content = re.sub(r"^# (.+)$", r"<h1>\1</h1>", content, flags=re.MULTILINE)
     content = re.sub(r"^## (.+)$", r"<h2>\1</h2>", content, flags=re.MULTILINE)
     content = re.sub(r"^### (.+)$", r"<h3>\1</h3>", content, flags=re.MULTILINE)
