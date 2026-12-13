@@ -19,7 +19,7 @@ like FFIEC, SOX, and IEC 62443 — not just operational good practice.
 ## Quick start
 
 ```bash
-pip install runbook-gen
+pip install git+https://github.com/brianpelow/runbook-gen
 
 # Generate a runbook from a service directory
 runbook-gen generate src/payments_service/ --output runbooks/
