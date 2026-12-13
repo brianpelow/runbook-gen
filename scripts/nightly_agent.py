@@ -30,20 +30,6 @@ def update_section_stats() -> None:
     print(f"[agent] Updated section stats -> {out}")
 
 
-def refresh_changelog() -> None:
-    changelog = REPO_ROOT / "CHANGELOG.md"
-    if not changelog.exists():
-        return
-    today = date.today().isoformat()
-    content = changelog.read_text()
-    if today not in content:
-        content = content.replace(
-            "## [Unreleased]", f"## [Unreleased]\n\n_Last checked: {today}_", 1
-        )
-        changelog.write_text(content)
-    print("[agent] Refreshed CHANGELOG timestamp")
-
-
 def validate_example_runbook() -> None:
     """Run validation against the example runbook and save report."""
     from runbookgen.core.validator import validate_runbook
@@ -70,6 +56,5 @@ def validate_example_runbook() -> None:
 if __name__ == "__main__":
     print(f"[agent] Starting nightly agent - {date.today().isoformat()}")
     update_section_stats()
-    refresh_changelog()
     validate_example_runbook()
     print("[agent] Done.")
