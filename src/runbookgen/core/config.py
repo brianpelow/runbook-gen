@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import os
-from pydantic import BaseModel, Field
 
+from pydantic import BaseModel, Field
 
 INDUSTRY_CONTEXT = {
     "fintech": (
@@ -47,7 +47,7 @@ class RunbookConfig(BaseModel):
     dry_run: bool = Field(False, description="Print output without writing files")
 
     @classmethod
-    def from_env(cls) -> "RunbookConfig":
+    def from_env(cls) -> RunbookConfig:
         return cls(
             industry=os.environ.get("RUNBOOK_INDUSTRY", "fintech"),
         )
