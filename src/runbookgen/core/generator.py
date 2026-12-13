@@ -47,7 +47,7 @@ Requirements:
 Do not add generic filler. Every section should reflect the actual service context."""
 
         message = client.chat.completions.create(
-            model="meta-llama/llama-3.1-8b-instruct:free",
+            model="openrouter/free",
             max_tokens=2048,
             messages=[{"role": "user", "content": prompt}],
         )
