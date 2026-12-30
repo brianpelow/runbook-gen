@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from runbookgen.core.extractor import ServiceContext
 
 def generate_runbook(context: ServiceContext, config: RunbookConfig) -> str:
     """Generate a runbook using the Anthropic API."""
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         return _fallback_runbook(context, config)
 
@@ -38,7 +39,7 @@ Generate a runbook with these sections:
 
 Requirements:
 - Be specific to the actual service context provided
-- Include realistic alert thresholds and remediation steps
+- Use only thresholds, contacts and commands found in the source. Write TODO where one is missing
 - Add compliance notes relevant to {config.industry}
 - Include escalation paths and rollback procedures
 - Write for an on-call engineer who may be unfamiliar with the service
@@ -52,7 +53,7 @@ Do not add generic filler. Every section should reflect the actual service conte
             max_tokens=2048,
             messages=[{"role": "user", "content": prompt}],
         )
-        return message.choices[0].message.content
+        return message.choices[0].message.content or _fallback_runbook(context, config)
 
     except Exception:
         return _fallback_runbook(context, config)
@@ -83,7 +84,7 @@ def write_runbook(content: str, config: RunbookConfig) -> Path:
     output_dir = Path(config.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    filename = f"{config.service_name.replace(' ', '-').lower()}-runbook.md"
+    filename = f"{re.sub(r'[^a-z0-9._-]+', '-', config.service_name.lower())}-runbook.md"
     output_path = output_dir / filename
-    output_path.write_text(content)
+    output_path.write_text(content, encoding="utf-8")
     return output_path

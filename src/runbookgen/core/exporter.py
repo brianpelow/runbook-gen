@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import re
+from html import escape
 from pathlib import Path
 
 
@@ -52,12 +54,17 @@ def export_to_confluence(content: str, title: str, space_key: str = "ENG") -> bo
 
 def _markdown_to_confluence(markdown: str) -> str:
     """Basic markdown to Confluence storage format conversion."""
-    content = markdown
-    import re
+    blocks: list[str] = []
+
+    def hold(match: re.Match[str]) -> str:
+        blocks.append(f"<pre>{escape(match.group(1))}</pre>")
+        return f"\x00{len(blocks) - 1}\x00"
+
+    content = re.sub(r"```\w*\n(.*?)```", hold, markdown, flags=re.DOTALL)
+    content = escape(content)
 
     content = re.sub(r"^# (.+)$", r"<h1>\1</h1>", content, flags=re.MULTILINE)
     content = re.sub(r"^## (.+)$", r"<h2>\1</h2>", content, flags=re.MULTILINE)
     content = re.sub(r"^### (.+)$", r"<h3>\1</h3>", content, flags=re.MULTILINE)
     content = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
-    content = re.sub(r"```[\w]*\n(.*?)```", r"<code>\1</code>", content, flags=re.DOTALL)
-    return content
+    return re.sub(r"\x00(\d+)\x00", lambda m: blocks[int(m.group(1))], content)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
@@ -18,7 +18,7 @@ def update_section_stats() -> None:
     from runbookgen.core.validator import REQUIRED_SECTIONS
 
     stats = {
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "date": date.today().isoformat(),
         "total_sections": len(RUNBOOK_SECTIONS),
         "sections": RUNBOOK_SECTIONS,
@@ -41,7 +41,7 @@ def validate_example_runbook() -> None:
     results = validate_runbook(example, industry="fintech")
     passed = sum(1 for r in results if r.passed)
     report = {
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "file": str(example.name),
         "score": int((passed / len(results)) * 100),
         "passed": passed,
