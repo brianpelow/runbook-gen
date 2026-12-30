@@ -10,7 +10,8 @@
 
 `runbook-gen` eliminates the most neglected part of operational readiness —
 writing runbooks. It reads your code comments, alert definitions, and past
-incident data and generates structured operational runbooks using Claude.
+incident data and drafts a structured operational runbook for an engineer to
+review. With no API key it writes a template to fill in.
 
 Built for engineering teams in regulated financial services, fintech, and
 manufacturing where runbooks are a compliance requirement under frameworks
@@ -25,10 +26,10 @@ pip install git+https://github.com/brianpelow/runbook-gen
 runbook-gen generate src/payments_service/ --output runbooks/
 
 # Generate from an alert definition file
-runbook-gen from-alerts alerts/critical.yml --output runbooks/
+runbook-gen generate alerts/critical.yml --from-alerts --output runbooks/
 
 # Generate from past incident data
-runbook-gen from-incident incidents/INC-2024-047.md --output runbooks/
+runbook-gen generate incidents/INC-2024-047.md --from-incident --output runbooks/
 
 # Export a runbook to Confluence
 runbook-gen export runbooks/payments-runbook.md --target confluence
@@ -39,10 +40,12 @@ runbook-gen export runbooks/payments-runbook.md --target confluence
 | Command | Description |
 |---------|-------------|
 | `runbook-gen generate` | Generate runbook from a service directory |
-| `runbook-gen from-alerts` | Generate from alert definition files |
-| `runbook-gen from-incident` | Generate from past incident markdown |
+| `runbook-gen generate --from-alerts` | Generate from an alert definition file |
+| `runbook-gen generate --from-incident` | Generate from past incident markdown |
 | `runbook-gen export` | Export runbook to Markdown or Confluence |
 | `runbook-gen validate` | Validate a runbook against compliance standards |
+
+With an API key set, `generate` sends up to 800 lines of the source to OpenRouter. Do not point it at code you may not share.
 
 ## Generated runbook format
 
@@ -64,7 +67,7 @@ runbook-gen export runbooks/payments-runbook.md --target confluence
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `ANTHROPIC_API_KEY` | Claude API key for generation | Yes |
+| `OPENROUTER_API_KEY` | Lets a model draft the runbook. Without it you get a template with TODO sections | No |
 | `CONFLUENCE_URL` | Confluence base URL for export | No |
 | `CONFLUENCE_TOKEN` | Confluence API token | No |
 | `RUNBOOK_INDUSTRY` | Industry context (fintech/manufacturing) | No |
@@ -72,7 +75,7 @@ runbook-gen export runbooks/payments-runbook.md --target confluence
 ## Industry context
 
 In regulated environments, runbooks serve as evidence of operational controls.
-`runbook-gen` produces runbooks aligned with:
+`runbook-gen` drafts are structured with these in mind. An engineer still has to check the content:
 
 - **Fintech**: FFIEC IT examination handbooks, SOX ITGC controls, PCI-DSS
 - **Manufacturing**: IEC 62443 operational procedures, ISO 9001 work instructions

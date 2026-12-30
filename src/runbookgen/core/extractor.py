@@ -39,7 +39,12 @@ def extract_from_directory(path: Path, max_files: int = 20) -> ServiceContext:
     content_parts: list[str] = []
 
     extensions = {".py", ".ts", ".js", ".go", ".java", ".yaml", ".yml", ".md"}
-    files = [f for f in path.rglob("*") if f.is_file() and f.suffix in extensions][:max_files]
+    skip = {".git", ".venv", "node_modules", "__pycache__"}
+    files = sorted(
+        f
+        for f in path.rglob("*")
+        if f.is_file() and f.suffix in extensions and not skip.intersection(f.parts)
+    )[:max_files]
 
     for file in files:
         try:
@@ -48,7 +53,7 @@ def extract_from_directory(path: Path, max_files: int = 20) -> ServiceContext:
             source_files.append(rel)
             content_parts.append(f"# File: {rel}\n{text[:2000]}")
 
-            comments = re.findall(r"#\s*(?:TODO|FIXME|NOTE|ALERT|ONCALL|RUNBOOK):.*", text)
+            comments = re.findall(r"(?:#|//)\s*(?:TODO|FIXME|NOTE|ALERT|ONCALL|RUNBOOK):.*", text)
             code_comments.extend(comments)
         except Exception:
             pass
